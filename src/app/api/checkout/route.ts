@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { randomBytes } from 'crypto';
 import { getAsaasApiKey } from '@/lib/asaas';
 import { prisma } from '@/lib/prisma';
+import { EVENTS, resolveEventId, KIT_PRICE, BUFFET_PRICE } from '@/lib/events';
 
 export async function POST(req: Request) {
   try {
@@ -152,22 +153,25 @@ export async function POST(req: Request) {
     }
 
     // 3. Calcular Valor Total e Gerar a Cobrança no Asaas
+    const eventId = resolveEventId(body.eventId);
+    const activeEvent = EVENTS[eventId];
     const ticketCount = attendees.length;
-    const installments = Math.min(Math.max(Number(body.installments) || 1, 1), 10);
-    
-    // Configuração de Preço: R$ 390,00 no PIX / Boleto ou R$ 490,00 no Cartão de Crédito
-    const BASE_TICKET_PRICE = paymentMethod === 'CREDIT_CARD' ? 490.00 : 390.00;
-    const KIT_PRICE = 109.90;
-    const BUFFET_PRICE = 139.90;
+    const installments = Math.min(Math.max(Number(body.installments) || 1, 1), activeEvent.maxInstallments);
+
+    const BASE_TICKET_PRICE = paymentMethod === 'CREDIT_CARD' ? activeEvent.cardPrice : activeEvent.pixPrice;
 
     // Processamento de cada participante com seus opcionais
     let totalAmount = 0;
     const attendeeProcessedData: any[] = [];
 
     for (const attendee of attendees) {
-      const hasKit = attendee.hasKit !== undefined ? Boolean(attendee.hasKit) : Boolean(body.hasKit);
-      const hasBuffet = attendee.hasBuffet !== undefined ? Boolean(attendee.hasBuffet) : Boolean(body.hasBuffet);
-      
+      const hasKit = activeEvent.hasOptionals
+        ? (attendee.hasKit !== undefined ? Boolean(attendee.hasKit) : Boolean(body.hasKit))
+        : false;
+      const hasBuffet = activeEvent.hasOptionals
+        ? (attendee.hasBuffet !== undefined ? Boolean(attendee.hasBuffet) : Boolean(body.hasBuffet))
+        : false;
+
       let attendeePrice = BASE_TICKET_PRICE;
       const extras: string[] = [];
       if (hasKit) {
@@ -182,7 +186,7 @@ export async function POST(req: Request) {
       attendeePrice = Math.round(attendeePrice * 100) / 100;
       totalAmount += attendeePrice;
 
-      let typeDesc = 'INGRESSO_UNICO';
+      let typeDesc = activeEvent.ticketTypePrefix;
       if (extras.length > 0) {
         typeDesc += ' + ' + extras.join(' + ');
       }
@@ -198,7 +202,7 @@ export async function POST(req: Request) {
 
     totalAmount = Math.round(totalAmount * 100) / 100;
 
-    let chargeDescription = `Seminário Nacional 30 Anos Arbitragem e Mediação - Ingresso Oficial (${ticketCount} ${ticketCount > 1 ? 'participantes' : 'participante'})`;
+    let chargeDescription = `${activeEvent.title} - Ingresso Oficial (${ticketCount} ${ticketCount > 1 ? 'participantes' : 'participante'})`;
     if (paymentMethod === 'CREDIT_CARD' && installments > 1) {
       chargeDescription += ` em ${installments}x sem juros`;
     }

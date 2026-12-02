@@ -7,29 +7,29 @@ const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfa
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://eventos.tjaembrasil.com.br'),
-  title: 'Seminário Nacional 30 Anos da Arbitragem e Mediação no Brasil | TJAEM & CAMEB',
-  description: 'Comemoração dos 30 Anos da Lei de Arbitragem. 20 de Fevereiro de 2027, 09h às 18h no Versá Restaurante & Eventos, Núcleo Bandeirante - Brasília/DF. Garanta sua credencial oficial.',
+  title: 'Portal de Eventos Oficiais | TJAEM & CAMEB Brasil',
+  description: 'Eventos Oficiais TJAEM & CAMEB Brasil: Seja um Juiz Arbitral e Mediador (FastOffice Asa Norte) e Seminário Nacional 30 Anos da Arbitragem e Mediação no Brasil (Versá Eventos).',
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
     url: 'https://eventos.tjaembrasil.com.br',
     siteName: 'TJAEM & CAMEB Brasil - Eventos',
-    title: 'Seminário Nacional 30 Anos da Arbitragem e Mediação no Brasil',
-    description: 'Comemoração dos 30 Anos da Lei de Arbitragem. 20/02/2027 das 09h às 18h no Versá Eventos, Brasília/DF. Garanta sua vaga com credencial solene.',
+    title: 'Portal de Eventos Oficiais — TJAEM & CAMEB Brasil',
+    description: 'Inscreva-se nos eventos oficiais do TJAEM e da CAMEB Brasil: Formação Seja um Juiz Arbitral e Mediador e Seminário Nacional 30 Anos.',
     images: [
       {
-        url: '/versa-1.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Seminário Nacional 30 Anos da Arbitragem e Mediação no Brasil - TJAEM & CAMEB',
+        url: '/logo-tjaem.png',
+        width: 800,
+        height: 980,
+        alt: 'TJAEM & CAMEB Brasil - Portal de Eventos Oficiais',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Seminário Nacional 30 Anos da Arbitragem e Mediação no Brasil | TJAEM',
-    description: 'Comemoração solene dos 30 Anos da Lei de Arbitragem no Versá Restaurante & Eventos, Brasília/DF. 20 de Fevereiro de 2027.',
-    images: ['/versa-1.jpg'],
+    title: 'Portal de Eventos Oficiais | TJAEM & CAMEB Brasil',
+    description: 'Eventos Oficiais TJAEM & CAMEB Brasil: Seja um Juiz Arbitral e Mediador e Seminário Nacional 30 Anos.',
+    images: ['/logo-tjaem.png'],
   },
   icons: {
     icon: '/icon.png',
